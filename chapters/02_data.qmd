@@ -13,9 +13,7 @@ This workshop uses publicly available data from the Delta Stewardship Council's 
 
 The data we're using was downloaded from the DSC's [visualizations page](https://sciencetracker.deltacouncil.ca.gov/visualizations), with the 'collaborations by' filter set to organizations. Additional data were obtained through scraping their webpage, which we did with permission from the DSC. Code for scraping their webpage can be found [here](https://github.com/ucdavisdatalab/workshop_network_viz/blob/main/scraping_data.R).
 
-```{r echo=FALSE, out.width='75%', fig.align='center', fig.cap='Miles Hermann'}
-knitr::include_graphics("img/milesherman.jpeg")
-```
+![Miles Hermann](/images/milesherman.jpeg){width=75% fig-align="center"}
 
 ## Data descriptions  
 

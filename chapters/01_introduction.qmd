@@ -16,7 +16,8 @@ Networks are useful for studying interdependencies because their structure sugge
 Networks are composed of 'nodes', the data points that represent an entity (also called vertex), and 'edges', representing the relationship between the nodes. These network structures are represented in Figure 1.
 
 ```{r, echo = F}
-library(statnet)
+library(network)
+library(sna)
 library(ggraph)
 library(magrittr) 
 library(kableExtra)

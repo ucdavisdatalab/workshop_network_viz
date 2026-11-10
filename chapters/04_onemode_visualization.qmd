@@ -41,9 +41,7 @@ For our one-mode visualization we will focus on the following questions:
 
 For this workshop we will use the [`ggraph` package](https://cran.r-project.org/web/packages/ggraph/ggraph.pdf) (and function) for network visualization, created by Thomas Lin Pedersen, who also happens to make 'generative' artwork in R. 
 
-```{r echo=FALSE, out.width= '75%', fig.show="hold", fig.align='center', fig.cap='Thomas Lin Pedersen generative art with ggraph'}
-knitr::include_graphics("img/winds2020.jpeg")
-```
+![Thomas Lin Pedersen generative art with ggraph](/images/winds2020.jpeg){width=75% fig-align="center"}
 
 `ggraph` relies on (and is a wrapper around) `ggplot2`, so it follows the same grammar of graphics approach. Let's load in the `ggraph` package.
 
@@ -580,9 +578,7 @@ netplot_function(coord_t4) + labs(title = "Collaborative network: 2010-2024") +
 
 For fun, we can embed these images into a gif to show how they lapse over time:
 
-```{r, echo=FALSE, out.width="75%", fig.align='center'}
-knitr::include_graphics("data/animation/network.gif")
-```
+![](/data/animation/network.gif){width=75% fig-align="center" fig-alt="Animated network of research collaborations changing across four time periods."}
 
 <details>
 <summary>**Bonus code:** How to create a gif from multiple plots </summary>
