@@ -41,7 +41,6 @@ r-ggally = ">=2.4.0,<3"
 r-ggnetwork = ">=0.5.14,<0.6"
 r-visnetwork = ">=2.1.4,<3"
 r-networkd3 = ">=0.4.1,<0.5"
-r-bipartite = ">=2.24,<3"
 
 
 [activation.env]
