@@ -1,10 +1,9 @@
 # One-mode visualization
 
-```{r, setup, include=FALSE}
-knitr::opts_chunk$set(warning = F, message = F)
-```
-
-```{r, warning = F, message = F, echo = F}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
 library(igraph)
 library(network)
 
@@ -23,6 +22,7 @@ g1 <- igraph::graph_from_data_frame(edges_1mode, vertices = nodes_1mode, directe
 Before we get started plotting `network` objects in `ggraph`, let's also load in three more packages. The `sna` package provides us with several functions for calculating network statistics, and `dplyr` and `magrittr` are packages from that tidyverse that will help us streamline our plotting.  
 
 ```{r}
+#| warning: false
 library(sna)
 library(dplyr)
 library(magrittr)

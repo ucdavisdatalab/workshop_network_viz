@@ -1,9 +1,5 @@
 # Two-mode visualization
 
-```{r, setup, include=FALSE}
-knitr::opts_chunk$set(warning = F, message = F)
-```
-
 ```{r, warning = F, message = F, echo = F}
 library(igraph)
 library(network)
@@ -98,7 +94,11 @@ g2 <- igraph::set_edge_attr(g2, 'contribution', value = edges_2mode$contribution
 
 In the `network` package, we can create a bipartite network just like we did with the one-mode network, though now we want to set the bipartite argument to equal TRUE.
 
+<!-- NOTE: this chunk raises a warning about providing vertices in the wrong
+order. -->
+
 ```{r}
+#| warning: false
 net2 <- network(x = edges_2mode, 
                vertices = nodes_2mode,
                bipartite = T,  

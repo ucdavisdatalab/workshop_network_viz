@@ -1,9 +1,5 @@
 # Introduction
 
-```{r, setup, include=FALSE}
-knitr::opts_chunk$set(warning = F, message = F,
-                      echo = F)
-```
 
 ## What are network data?
 
@@ -15,7 +11,9 @@ Networks are useful for studying interdependencies because their structure sugge
 
 Networks are composed of 'nodes', the data points that represent an entity (also called vertex), and 'edges', representing the relationship between the nodes. These network structures are represented in Figure 1.
 
-```{r, echo = F}
+```{r}
+#| echo: false
+#| warning: false
 library(network)
 library(sna)
 library(ggraph)

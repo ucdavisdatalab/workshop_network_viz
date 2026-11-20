@@ -1,15 +1,17 @@
 # Supplemental material  
 
-```{r, setup, include=FALSE}
-knitr::opts_chunk$set(warning = F, message = F)
-```
-
-```{r, echo = F, warning = F}
+```{r}
+#| echo: false
+#| warning: false
 library(network)
 library(sna)
 library(ggraph)
 library(magrittr)
 library(dplyr)
+```
+
+```{r}
+#| echo: false
 edges_1mode <- read.csv('data/edgelist_onemode_projected.csv')
 nodes_1mode <- read.csv('data/nodelist_onemode.csv')
 
