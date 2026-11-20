@@ -10,16 +10,16 @@ library(network)
 edges_1mode <- read.csv('data/edgelist_onemode_projected.csv')
 nodes_1mode <- read.csv('data/nodelist_onemode.csv')
 
-net1 <- network(x = edges_1mode, 
+net1 <- network(x = edges_1mode,
                vertices = nodes_1mode,
-               bipartite = F,  
+               bipartite = F,
                directed = F)
 g1 <- igraph::graph_from_data_frame(edges_1mode, vertices = nodes_1mode, directed = F)
 ```
 
-## Introduction  
+## Introduction
 
-Before we get started plotting `network` objects in `ggraph`, let's also load in three more packages. The `sna` package provides us with several functions for calculating network statistics, and `dplyr` and `magrittr` are packages from that tidyverse that will help us streamline our plotting.  
+Before we get started plotting `network` objects in `ggraph`, let's also load in three more packages. The `sna` package provides us with several functions for calculating network statistics, and `dplyr` and `magrittr` are packages from that tidyverse that will help us streamline our plotting.
 
 ```{r}
 #| warning: false
@@ -28,18 +28,18 @@ library(dplyr)
 library(magrittr)
 ```
 
-## Guiding questions  
+## Guiding questions
 
-As with any visualization, we need to have an idea of [what stories we want to tell](https://ucdavisdatalab.github.io/workshop_data_viz_principles/before-you-viz-make-a-plan.html) / what questions we want to answer. Exploring visualizations without certain goals in mind is hard, and so throughout these plotting exercises we will have guiding questions that can keep us focused on what is important as we navigate the wide array of visualization options.  
+As with any visualization, we need to have an idea of [what stories we want to tell](https://ucdavisdatalab.github.io/workshop_data_viz_principles/before-you-viz-make-a-plan.html) / what questions we want to answer. Exploring visualizations without certain goals in mind is hard, and so throughout these plotting exercises we will have guiding questions that can keep us focused on what is important as we navigate the wide array of visualization options.
 
-For our one-mode visualization we will focus on the following questions:  
+For our one-mode visualization we will focus on the following questions:
 
 1. What organizations are most central to the collaborative research network in the Delta?
-2. How have the Delta's research collaborations changed over time? 
+2. How have the Delta's research collaborations changed over time?
 
 ## Getting started with `ggraph`
 
-For this workshop we will use the [`ggraph` package](https://cran.r-project.org/web/packages/ggraph/ggraph.pdf) (and function) for network visualization, created by Thomas Lin Pedersen, who also happens to make 'generative' artwork in R. 
+For this workshop we will use the [`ggraph` package](https://cran.r-project.org/web/packages/ggraph/ggraph.pdf) (and function) for network visualization, created by Thomas Lin Pedersen, who also happens to make 'generative' artwork in R.
 
 ![Thomas Lin Pedersen generative art with ggraph](/images/winds2020.jpeg){width=75% fig-align="center"}
 
@@ -49,12 +49,12 @@ For this workshop we will use the [`ggraph` package](https://cran.r-project.org/
 library(ggraph)
 ```
 
-Just as in `ggplot`, `ggraph` has three core components:  
-1. (network) data  
-2. aesthetic mappings    
-3. geometries (in this case edges and nodes)   
+Just as in `ggplot`, `ggraph` has three core components:
+1. (network) data
+2. aesthetic mappings
+3. geometries (in this case edges and nodes)
 
-We can combine the `ggraph()` function with a geometry specific to networks, `geom_node_point()`, to see the nodes as points. To connect these points, we can use an 'edge link' geometry, `geom_edge_link()`, which uses the network object's built in x, y, (and xend, and yend) variables for the edge data. 
+We can combine the `ggraph()` function with a geometry specific to networks, `geom_node_point()`, to see the nodes as points. To connect these points, we can use an 'edge link' geometry, `geom_edge_link()`, which uses the network object's built in x, y, (and xend, and yend) variables for the edge data.
 
 ```{r, message = T, fig.align='center'}
 ggraph(net1) +
@@ -69,7 +69,7 @@ ggraph_obj <- ggraph(net1)
 head(ggraph_obj$data)
 ```
 
-Just as in `ggplot`, we can use the ` + ` symbol to layer on plot features, such as themes. For example, the `theme_void()` can help us focus in on the network visualization itself. 
+Just as in `ggplot`, we can use the ` + ` symbol to layer on plot features, such as themes. For example, the `theme_void()` can help us focus in on the network visualization itself.
 
 ```{r, message = T, fig.align= 'center'}
 ggraph(net1) +
@@ -82,11 +82,11 @@ Note how we are alerted that the node point geometry uses a default layout based
 
 ### Layouts
 
-Networks are typically laid out based on the algorithm you (or the package default) chooses. Layouts are a _choice_ based on how you would like to present the network. Because networks are depicting actors and relationships in an two-dimensional space (x, y), there is no 'right' way to plot actors in space (unless, of course, you have actual spatial data associated with your nodes, in which case you could use a geospatial network mapping (e.g. [flight route maps](https://www.igismap.com/flight-routes-network-analysis/))). 
+Networks are typically laid out based on the algorithm you (or the package default) chooses. Layouts are a _choice_ based on how you would like to present the network. Because networks are depicting actors and relationships in an two-dimensional space (x, y), there is no 'right' way to plot actors in space (unless, of course, you have actual spatial data associated with your nodes, in which case you could use a geospatial network mapping (e.g. [flight route maps](https://www.igismap.com/flight-routes-network-analysis/))).
 
-For scenarios without geospatial coordinates, network theorists have developed layout algorithms which define rules for calculating the x and y coordinates of the nodes. Many layout algorithms aim to represent networks so that strongly connected nodes are plotted in close proximity to one another, representing a 'core' and a 'periphery'.  
+For scenarios without geospatial coordinates, network theorists have developed layout algorithms which define rules for calculating the x and y coordinates of the nodes. Many layout algorithms aim to represent networks so that strongly connected nodes are plotted in close proximity to one another, representing a 'core' and a 'periphery'.
 
-There is an overview of `ggraph`'s different layouts presented in this [blog post ](https://www.data-imaginist.com/2017/ggraph-introduction-layouts/), and descriptions of some of them in the [ggraph vignette](https://cran.r-project.org/web/packages/ggraph/vignettes/Layouts.html) and [documentation](https://cran.r-project.org/web/packages/ggraph/ggraph.pdf), under the `layout_tbl_graph_...` functions. The layout is selected with the 'layout' argument within the `ggraph` function. Below we present our network with a few different layouts.  
+There is an overview of `ggraph`'s different layouts presented in this [blog post ](https://www.data-imaginist.com/2017/ggraph-introduction-layouts/), and descriptions of some of them in the [ggraph vignette](https://cran.r-project.org/web/packages/ggraph/vignettes/Layouts.html) and [documentation](https://cran.r-project.org/web/packages/ggraph/ggraph.pdf), under the `layout_tbl_graph_...` functions. The layout is selected with the 'layout' argument within the `ggraph` function. Below we present our network with a few different layouts.
 
 ```{r, out.width= c("50%", "50%"), fig.show="hold", echo = F}
 ggraph(net1, layout = 'stress', bbox = 5) +
@@ -118,7 +118,7 @@ ggraph(net1, layout = 'circle') +
     theme(plot.title = element_text(hjust = 0.5))
 ```
 
-Note that there is a whole world of plotting networks using [different conceptualizations of nodes](https://cran.r-project.org/web/packages/ggraph/vignettes/Nodes.html) and [edges](https://cran.r-project.org/web/packages/ggraph/vignettes/Edges.html). These conceptualizations of nodes and edges may be dependent on certain layout algorithms. For example, if working with a 'tree' based layout, which creates more of a hierarchical structure like a dendrogram, edges as lines may not be suited. Instead, you can specify different edges (e.g. diagonals).  
+Note that there is a whole world of plotting networks using [different conceptualizations of nodes](https://cran.r-project.org/web/packages/ggraph/vignettes/Nodes.html) and [edges](https://cran.r-project.org/web/packages/ggraph/vignettes/Edges.html). These conceptualizations of nodes and edges may be dependent on certain layout algorithms. For example, if working with a 'tree' based layout, which creates more of a hierarchical structure like a dendrogram, edges as lines may not be suited. Instead, you can specify different edges (e.g. diagonals).
 
 ```{r, echo = T,  out.width = "50%", fig.align='center', echo = F}
 ggraph(net1, layout = 'tree') +
@@ -129,16 +129,16 @@ ggraph(net1, layout = 'tree') +
 ```
 
 
-For the sake of this workshop we are sticking to more 'traditional' network visualization, so we will only be depicting nodes as points and edges as lines.  
- 
-You can also set a **manual layout**. Because layouts are just x and y coordinates of points defined by a certain algorithm, you can extract those coordinates using the `create_layout()` function from `ggraph`, and fix and/or manipulate those coordinates, if need be. We will deal with this more in the longitudinal networks section.    
+For the sake of this workshop we are sticking to more 'traditional' network visualization, so we will only be depicting nodes as points and edges as lines.
+
+You can also set a **manual layout**. Because layouts are just x and y coordinates of points defined by a certain algorithm, you can extract those coordinates using the `create_layout()` function from `ggraph`, and fix and/or manipulate those coordinates, if need be. We will deal with this more in the longitudinal networks section.
 
 ```{r}
 fixed_coord <- create_layout(net1, layout = 'fr')
 head(fixed_coord[c(1:2,5)])
 ```
 
-For our one-mode networks, we are going to use the 'fr' layout, which is the Fruchterman and Reingold (force-directed algorithm). This is a choice that helps place higher-degree nodes in the center, and low-degree and isolate nodes on the periphery. 
+For our one-mode networks, we are going to use the 'fr' layout, which is the Fruchterman and Reingold (force-directed algorithm). This is a choice that helps place higher-degree nodes in the center, and low-degree and isolate nodes on the periphery.
 
 ```{r, fig.align= 'center'}
 ggraph(net1, layout = 'fr') +
@@ -147,19 +147,19 @@ ggraph(net1, layout = 'fr') +
     theme_void()
 ```
 
-### Aesthetics features  
+### Aesthetics features
 
-Now that we've chosen a layout, let's start adding some aesthetic features. This process will look very much like aesthetic mapping in `ggplot2`: we can assign aesthetics like color, size, shape, etc., and these features can either be directly related to the data (i.e. data features) or more generic plot features.  
+Now that we've chosen a layout, let's start adding some aesthetic features. This process will look very much like aesthetic mapping in `ggplot2`: we can assign aesthetics like color, size, shape, etc., and these features can either be directly related to the data (i.e. data features) or more generic plot features.
 
-As we build out the basics of the `ggraph` package, we're going to focus on our first question: _What organizations are most central to the collaborative research network in the Delta?_ 
+As we build out the basics of the `ggraph` package, we're going to focus on our first question: _What organizations are most central to the collaborative research network in the Delta?_
 
-**Size by degree**: One common approach for network visualization is to size nodes by their degree centrality. While more central nodes are already placed at the center of our layout's algorithm, it can be helpful to also increase their size to communicate this point by adding a data feature. To size by degree, we will want to create a degree variable as a node attribute using the `degree` function, and assign that attribute to our network data.  
+**Size by degree**: One common approach for network visualization is to size nodes by their degree centrality. While more central nodes are already placed at the center of our layout's algorithm, it can be helpful to also increase their size to communicate this point by adding a data feature. To size by degree, we will want to create a degree variable as a node attribute using the `degree` function, and assign that attribute to our network data.
 
 ```{r}
 net1 %v% 'degree' <- sna::degree(net1)
 ```
 
-Hint: if you get `Error in degree(net1) : Not a graph object`, double check that you have detached the `igraph` package!  
+Hint: if you get `Error in degree(net1) : Not a graph object`, double check that you have detached the `igraph` package!
 
 **Color by organization type**: We'd also like our nodes and edges to be colored differently than the default black, so we can set these colors to our geometries as a plot feature. Because the focus of these networks are on nodes, not edges, we can set our edges to a less pronounced color like grey. For nodes, we might what to color them by a node attribute to add more information to our figure. Specifically to help answer our first guiding question, we'd like to color nodes by the nodes' organizational types attribute, so we can better understand the groups that are represents (e.g. local government or university?)
 
@@ -172,11 +172,11 @@ The latest version of R studio lets us see these colors when we write them out i
 
 ```{r}
 clrs <- c("#440154FF", "#482173FF", "#433E85FF", "#38598CFF",
-          "#2D708EFF", "#25858EFF", "#1E9B8AFF", "#2BB07FFF", 
+          "#2D708EFF", "#25858EFF", "#1E9B8AFF", "#2BB07FFF",
           "#51C56AFF", "#85D54AFF", "#C2DF23FF", "#FDE725FF")
 ```
 ----->
-We can now integrate these three features: node size and node color, which are stored in our network data, as well as edge color, which will be set without reference to the data.   
+We can now integrate these three features: node size and node color, which are stored in our network data, as well as edge color, which will be set without reference to the data.
 
 ```{r, fig.align= 'center'}
 ggraph(net1, layout = 'fr') +
@@ -185,7 +185,7 @@ ggraph(net1, layout = 'fr') +
   theme_void()
 ```
 
-Notice how layer order matters (as as with `ggplot2`), and so by having edges layered on top of nodes, we are really hiding the nodes. Let's try to switch this, but also include some alpha arguments to help increase transparency.  
+Notice how layer order matters (as as with `ggplot2`), and so by having edges layered on top of nodes, we are really hiding the nodes. Let's try to switch this, but also include some alpha arguments to help increase transparency.
 
 ```{r, fig.align= 'center'}
 ggraph(net1, layout = 'fr') +
@@ -205,18 +205,18 @@ ggraph(net1, layout = 'fr') +
 ```
 
 <!----
-Note: The approach we will take for this workshop is to assign attributes to the network data frame, then add them into our plotting aesthetics. There is also some [compatibility with tidyverse's graph package, tidygraph](https://cran.r-project.org/web/packages/ggraph/vignettes/tidygraph.html), which we could use to set network aesthetics directly in the plotting functions (below), but we will not really be exploring that today. 
+Note: The approach we will take for this workshop is to assign attributes to the network data frame, then add them into our plotting aesthetics. There is also some [compatibility with tidyverse's graph package, tidygraph](https://cran.r-project.org/web/packages/ggraph/vignettes/tidygraph.html), which we could use to set network aesthetics directly in the plotting functions (below), but we will not really be exploring that today.
 
 ```{r}
 ggraph(net1, layout = 'fr') +
   geom_edge_link(color = "gray70") +
-  geom_node_point(aes(size = tidygraph::centrality_degree()), 
+  geom_node_point(aes(size = tidygraph::centrality_degree()),
                   color = clrs[4], alpha = .8) +
   theme_void()
 ```
 ---->
 
-We can also make thematic alterations such as adding a title label to the plot and removing the degree legend with guide.  
+We can also make thematic alterations such as adding a title label to the plot and removing the degree legend with guide.
 
 ```{r, fig.align= 'center'}
 ggraph(net1, layout = 'fr') +
@@ -230,14 +230,14 @@ ggraph(net1, layout = 'fr') +
 
 Notice that with the 'fr' layout (and any other layout algorithm), the coordinates change a bit every time. This is because each time we create a visualization the algorithm is re-run, and there is variation in the exact calculation. You can set your seed (every time before you plot) to keep it consistent.
 
-### Node labels 
+### Node labels
 
 So far we are getting a clear shape of the network. But related to our first question we want to understand  _who_ is central to collaboration. To better identify our nodes, let's try to add some node text with the `geom_node_text()` geometry. Already, we have a variable that is the name of our vertices:
 
 ```{r}
 head(net1 %v% 'name')
 ```
-Let's add this as a text geometry.  
+Let's add this as a text geometry.
 
 ```{r, fig.align= 'center'}
 ggraph(net1, layout = 'fr') +
@@ -248,7 +248,7 @@ ggraph(net1, layout = 'fr') +
   labs(title = "Delta Science Collaborative Research Network", color = "Org. Type") +
   guides(colour = "legend", size = "none", alpha = "none") +
   geom_node_text(aes(label = name),
-                size = 3, 
+                size = 3,
                 color="black")
 ```
 
@@ -261,17 +261,17 @@ degs <- (net1 %v% 'degree')[order(net1 %v% 'degree', decreasing = T)]
 topdegs <- unique(degs)[1:5]
 # Then create a network variable named labels and add the name only if a
 # node has the number of degrees in the 'top degrees'
-net1 %v% 'labels' <- ifelse((net1 %v% 'degree') %in% topdegs, 
+net1 %v% 'labels' <- ifelse((net1 %v% 'degree') %in% topdegs,
                            net1 %v% 'name', NA)
 ```
 
-Now we have a sparse label attribute.  
+Now we have a sparse label attribute.
 
 ```{r}
 net1 %v% 'labels'
 ```
 
-We can use this labels attribute to make our figure more easily readable.  
+We can use this labels attribute to make our figure more easily readable.
 
 ```{r, fig.align= 'center', warning = F}
 ggraph(net1, layout = 'fr') +
@@ -285,7 +285,7 @@ ggraph(net1, layout = 'fr') +
                    size = 3)
 ```
 
-Almost. Let's include a repel = T argument to make sure the text doesn't overlap. 
+Almost. Let's include a repel = T argument to make sure the text doesn't overlap.
 
 ```{r, fig.align= 'center', warning = F}
 ggraph(net1, layout = 'fr') +
@@ -294,15 +294,15 @@ ggraph(net1, layout = 'fr') +
   scale_color_viridis_d() +
   theme_void() +
   labs(title = "Delta Science Collaborative Research Network", color = "Org. Type") +
-  guides(colour = "legend", size = "none", alpha = "none") + 
+  guides(colour = "legend", size = "none", alpha = "none") +
   geom_node_text(aes(label = labels),
                    size = 3,
                    repel = T)
 ```
 
-So, _what organizations are most central to the collaborative research network in the Delta?_ This network shows us the overall structure of collaboration, and we can use summary statistics to fill in the gaps. At the center of the network are three federal agencies, the [US Geological Survey (USGS)](https://sciencetracker.deltacouncil.ca.gov/node/49743), [US Fish and Wildlife Service (USFWS)](https://sciencetracker.deltacouncil.ca.gov/node/49741), and [US Bureau of Reclamation (USBR)](https://sciencetracker.deltacouncil.ca.gov/node/49731), two state agencies, [California Department of Fish and Wildlife (CDFW)](https://sciencetracker.deltacouncil.ca.gov/node/49602) and [California Department of Water Resources (DWR)](https://sciencetracker.deltacouncil.ca.gov/node/49609) one research institute, the [San Francisco Estuary Institute (SFEI)](https://sciencetracker.deltacouncil.ca.gov/node/49707). 
+So, _what organizations are most central to the collaborative research network in the Delta?_ This network shows us the overall structure of collaboration, and we can use summary statistics to fill in the gaps. At the center of the network are three federal agencies, the [US Geological Survey (USGS)](https://sciencetracker.deltacouncil.ca.gov/node/49743), [US Fish and Wildlife Service (USFWS)](https://sciencetracker.deltacouncil.ca.gov/node/49741), and [US Bureau of Reclamation (USBR)](https://sciencetracker.deltacouncil.ca.gov/node/49731), two state agencies, [California Department of Fish and Wildlife (CDFW)](https://sciencetracker.deltacouncil.ca.gov/node/49602) and [California Department of Water Resources (DWR)](https://sciencetracker.deltacouncil.ca.gov/node/49609) one research institute, the [San Francisco Estuary Institute (SFEI)](https://sciencetracker.deltacouncil.ca.gov/node/49707).
 
-Among the 139 organizations involved in scientific research in the Delta, there is a mean degree of 14, suggesting that organizations are involved with, on average, 14 other organizations (across one or more projects). The network is quite connected, as the main component includes 107 (77%) of the organizations, with 27 isolates, meaning that 27 organizations have not collaborated at all. Within that main component, the average path length is 2.3, meaning that on average an organization is less then 3 connections away from any other organization. 
+Among the 139 organizations involved in scientific research in the Delta, there is a mean degree of 14, suggesting that organizations are involved with, on average, 14 other organizations (across one or more projects). The network is quite connected, as the main component includes 107 (77%) of the organizations, with 27 isolates, meaning that 27 organizations have not collaborated at all. Within that main component, the average path length is 2.3, meaning that on average an organization is less then 3 connections away from any other organization.
 
 <details>
 <summary>**Bonus code:** How to calculate network-level statistics with the `sna` package </summary>
@@ -317,9 +317,9 @@ mean(geodist(main_comp)[['gdist']], na.rm = T)
 </details>
 <br>
 
-### Network plotting function  
+### Network plotting function
 
-Now that we've got that down as a base, I want to define this network visualization approach as a function so that we can move through other material a little more smoothly. Feel free to just copy this function -- all we are doing is taking the code we previously wrote, and replacing the network name that we've been using, net1, with the generic argument for the network name, 'netname'. 
+Now that we've got that down as a base, I want to define this network visualization approach as a function so that we can move through other material a little more smoothly. Feel free to just copy this function -- all we are doing is taking the code we previously wrote, and replacing the network name that we've been using, net1, with the generic argument for the network name, 'netname'.
 
 ```{r}
 netplot_function <- function(netname){
@@ -337,11 +337,11 @@ netplot_function <- function(netname){
 }
 ```
 
-### Removing isolates 
+### Removing isolates
 
-Before we move too far along in our formatting of this figure, we may want to remove isolates. There are certainly occasions where we _want_ to see isolates in our network, but other times we are interested in the main component. We can identify our isolates with the `isolates` function and then induce our subgraph with only the non-isolate nodes using the `get.inducedSubgraph()` function.  
+Before we move too far along in our formatting of this figure, we may want to remove isolates. There are certainly occasions where we _want_ to see isolates in our network, but other times we are interested in the main component. We can identify our isolates with the `isolates` function and then induce our subgraph with only the non-isolate nodes using the `get.inducedSubgraph()` function.
 
-The isolates function identified the numeric id of the node in a network, not associated with a particular network attribute. 
+The isolates function identified the numeric id of the node in a network, not associated with a particular network attribute.
 ```{r}
 isolates(net1)
 ```
@@ -353,38 +353,38 @@ noiso <- (1:network.size(net1))[-isolates(net1)]
 noiso
 ```
 
-Then we use those to induce the subgraph with only certain vertices. 
+Then we use those to induce the subgraph with only certain vertices.
 ```{r}
 net1_noiso <- get.inducedSubgraph(net1, v = noiso)
 ```
 
-Now we can see our network without isolates, and quickly use our new `netplot_function`:  
+Now we can see our network without isolates, and quickly use our new `netplot_function`:
 
 ```{r, fig.align= 'center'}
 netplot_function(net1_noiso)
 ```
 
-## Longitudinal networks  
+## Longitudinal networks
 
-Lets now turn to think more deeply about edges with the second guiding question: _How have the Delta's research collaborations changed over time?_ So far we've been looking at all of the research collaborations in the DST database, which range from 1950 to more or less present day. But remember that our data have edge attributes based on when the collaborative project occurred, binned into 4 time periods: Before 1980, 1980-1994, 1995-2009, and 2010-2024 (including ongoing projects). 
+Lets now turn to think more deeply about edges with the second guiding question: _How have the Delta's research collaborations changed over time?_ So far we've been looking at all of the research collaborations in the DST database, which range from 1950 to more or less present day. But remember that our data have edge attributes based on when the collaborative project occurred, binned into 4 time periods: Before 1980, 1980-1994, 1995-2009, and 2010-2024 (including ongoing projects).
 
 ```{r}
 net1
 ```
 
-### Faceting edges  
+### Faceting edges
 
-One way to visualize subgraphs based on certain edge or node attributes is to use the `facet_edges` or `facet_nodes` functions in `ggraph`. Just like in `ggplot`, faceting can add another dimension to the data by breaking it out using certain categorical variables. 
+One way to visualize subgraphs based on certain edge or node attributes is to use the `facet_edges` or `facet_nodes` functions in `ggraph`. Just like in `ggplot`, faceting can add another dimension to the data by breaking it out using certain categorical variables.
 
 ```{r, warning = F}
 netplot_function(net1_noiso) +
   facet_edges(~before_1980)
 ```
 
-This might be an worthwhile approach with different data and visualization goals, but with these data there are two drawbacks: 
+This might be an worthwhile approach with different data and visualization goals, but with these data there are two drawbacks:
 
-1. First and generally, faceting does not customize aesthetics such as degree size or label for each subgraph. It keeps the same degree size and assigned labels identified for the complete network, which misrepresents the connections in each subgraph.  
-2. Second for our data, we have 'wide' edge attributes, where each relationship in our data can occur across multiple time periods. That means given our current data structure, we can't represent the collaborative relationships across time using faceting. One strategy to address this would be to restructure our edge list and create a new network. We aren't going to go down this road but if you're interested there is some bonus code below. Instead, we're going to take a second strategy which is to manually induce each subgraph in order to better customize the plots.  
+1. First and generally, faceting does not customize aesthetics such as degree size or label for each subgraph. It keeps the same degree size and assigned labels identified for the complete network, which misrepresents the connections in each subgraph.
+2. Second for our data, we have 'wide' edge attributes, where each relationship in our data can occur across multiple time periods. That means given our current data structure, we can't represent the collaborative relationships across time using faceting. One strategy to address this would be to restructure our edge list and create a new network. We aren't going to go down this road but if you're interested there is some bonus code below. Instead, we're going to take a second strategy which is to manually induce each subgraph in order to better customize the plots.
 
 <details>
 <summary>**Bonus code:** How to lengthen the edge list to create a weighted network and facet using a single edge attribute </summary>
@@ -393,18 +393,18 @@ This might be an worthwhile approach with different data and visualization goals
 edges_1mode_long <- tidyr::pivot_longer(edges_1mode,
                                         Y1995_2009:Y1980_1994,
                                         names_to = "timeframe",
-                                        values_to = "logical") %>% 
-  dplyr::filter(logical == T) %>% 
+                                        values_to = "logical") %>%
+  dplyr::filter(logical == T) %>%
   dplyr::select(-logical)
 
 # Now we create a network but with the long edges, but because the lengthening
 # process means we have multiple edges per pair, we need to set multiple = T
-net1_long <- network(x = edges_1mode_long, 
+net1_long <- network(x = edges_1mode_long,
                      vertices = nodes_1mode,
-                     bipartite = F,  
+                     bipartite = F,
                      directed = F,
                      multiple = T)
-# Now we can facet by our single time column, time frame; we'll remove the 
+# Now we can facet by our single time column, time frame; we'll remove the
 # aesthetics that don' carry over
 ggraph(net1_long, layout = 'fr') +
          geom_edge_link(color = "gray80") +
@@ -414,11 +414,11 @@ ggraph(net1_long, layout = 'fr') +
 ```
 </details>
 
-### Inducing subgraphs by edge attribute  
+### Inducing subgraphs by edge attribute
 
-To visualize how our networks change over time we are going to be 'inducing subgraphs', which is a network phrase for taking slices of our network. Networks can be induced based on certain nodes, which we just did in order to remove isolates. But for this question we will be making subgraphs based on edge attributes. 
+To visualize how our networks change over time we are going to be 'inducing subgraphs', which is a network phrase for taking slices of our network. Networks can be induced based on certain nodes, which we just did in order to remove isolates. But for this question we will be making subgraphs based on edge attributes.
 
-To induce our network based on edge attributes, we'll want to identify which edges have those attributes. We can identify the edge ids for which each time category is equal to TRUE. We have these are four binary variables, rather than one attribute with four time categories, because organizations can collaborate on projects in more than one time period. 
+To induce our network based on edge attributes, we'll want to identify which edges have those attributes. We can identify the edge ids for which each time category is equal to TRUE. We have these are four binary variables, rather than one attribute with four time categories, because organizations can collaborate on projects in more than one time period.
 
 ```{r}
 # First, let's give these ids, which will become important later
@@ -435,7 +435,7 @@ t4 <- which(net1 %e% 'Y2010_2024' == T)
 t1
 ```
 
-Now that we have our edge ids for each time period (t1 through t4), we can use the `get.inducedSubgraph` function and identify the edge ids that we'd like to keep in each network.  
+Now that we have our edge ids for each time period (t1 through t4), we can use the `get.inducedSubgraph` function and identify the edge ids that we'd like to keep in each network.
 ```{r}
 # Induce subgraphs based on edges
 net1_t1 <- get.inducedSubgraph(net1, eid = t1)
@@ -452,20 +452,20 @@ t3_edges <- filter(edges_1mode, Y1995_2009 == T)
 t4_edges <- filter(edges_1mode, Y2010_2024 == T)
 ```
 
-Now we have a slice of the network for each time period. Note that because we did not specify the vertex ids, these networks will include only the nodes that has connections for that time period, and it will not include isolates. For example, though our whole collaborative network has 139 nodes, the network from time period 2 has only 30. 
+Now we have a slice of the network for each time period. Note that because we did not specify the vertex ids, these networks will include only the nodes that has connections for that time period, and it will not include isolates. For example, though our whole collaborative network has 139 nodes, the network from time period 2 has only 30.
 
 ```{r}
 net1_t2
 ```
 
-With these induced networks, an important thing to notice is that the attributes assigned in the complete network remain. This is is less important for exogenous, fixed attributes like name, but is important for endogenous/structural attributes like degree. For example, we can check the degree of SFEI in two different networks against the whole network and see that the degree attribute has carried over, but that calculation is no longer correct in the induced networks.  
+With these induced networks, an important thing to notice is that the attributes assigned in the complete network remain. This is is less important for exogenous, fixed attributes like name, but is important for endogenous/structural attributes like degree. For example, we can check the degree of SFEI in two different networks against the whole network and see that the degree attribute has carried over, but that calculation is no longer correct in the induced networks.
 ```{r}
 (net1 %v% 'degree')[(net1 %v% 'name' == "SFEI")]
 (net1_t1 %v% 'degree')[(net1_t1 %v% 'name' == "SFEI")]
 (net1_t2 %v% 'degree')[(net1_t2 %v% 'name' == "SFEI")]
 ```
 
-We need to update/reassign any structural values that we calculated for the whole network so that they are accurate for each sub-network. 
+We need to update/reassign any structural values that we calculated for the whole network so that they are accurate for each sub-network.
 ```{r}
 net1_t1 %v% 'degree' <- degree(net1_t1)
 net1_t2 %v% 'degree' <- degree(net1_t2)
@@ -473,19 +473,19 @@ net1_t3 %v% 'degree' <- degree(net1_t3)
 net1_t4 %v% 'degree' <- degree(net1_t4)
 ```
 
-Just as the degree attribute needed changed, we also need to change the the label attribute, which was assigned based on degree. We can write a function to do that to avoid repetition across each time period.  
+Just as the degree attribute needed changed, we also need to change the the label attribute, which was assigned based on degree. We can write a function to do that to avoid repetition across each time period.
 
 ```{r}
 label_top_degree <- function(netname, n){
   degs <- (netname %v% 'degree')[order(netname %v% 'degree', decreasing = T)]
   topdegs <- unique(degs)[1:n]
-  labels <- ifelse((netname %v% 'degree') %in% topdegs, 
+  labels <- ifelse((netname %v% 'degree') %in% topdegs,
                            netname %v% 'name', '')
   return(labels)
 }
 ```
 
-Then we can apply that function to each subgraph, specifying that we want the top 5 names for each. 
+Then we can apply that function to each subgraph, specifying that we want the top 5 names for each.
 ```{r}
 net1_t1 %v% 'labels' <- label_top_degree(net1_t1, n = 5)
 net1_t2 %v% 'labels' <- label_top_degree(net1_t2, n = 5)
@@ -526,7 +526,7 @@ coord_t1$x <- fixed_coord_t1$x
 coord_t1$y <- fixed_coord_t1$y
 ```
 
-Instead of copying and pasting this over again, we'll write a function to quickly assign the coordinates that we set as fixed to a given subgraph. To do that, we take the code we wrote above but generalize the network and fixed coordinate arguments to 'netname' and 'fixed'. Then we can input any network name and any fixed coordinates, and set them all.  
+Instead of copying and pasting this over again, we'll write a function to quickly assign the coordinates that we set as fixed to a given subgraph. To do that, we take the code we wrote above but generalize the network and fixed coordinate arguments to 'netname' and 'fixed'. Then we can input any network name and any fixed coordinates, and set them all.
 ```{r}
 assign_fixed_coords <- function(netname, fixed){
   coord_t <- create_layout(netname, layout = 'fr')
@@ -534,7 +534,7 @@ assign_fixed_coords <- function(netname, fixed){
   coord_t$x <- fixed_coord_t$x
   coord_t$y <- fixed_coord_t$y
   return(coord_t)
-} 
+}
 ```
 
 ```{r}
@@ -544,7 +544,7 @@ coord_t3 <- assign_fixed_coords(net1_t3, fixed_coord)
 coord_t4 <- assign_fixed_coords(net1_t4, fixed_coord)
 ```
 
-Now we can feed these coordinates directly into the `netplot_function` and just add new labels. Notice that we can feed these layout data frames directly in to the function, as we would a network object. This is a great functionality of `ggraph`.  
+Now we can feed these coordinates directly into the `netplot_function` and just add new labels. Notice that we can feed these layout data frames directly in to the function, as we would a network object. This is a great functionality of `ggraph`.
 
 ```{r, out.width = c("50%", "50%"), fig.show="hold"}
 netplot_function(coord_t1) + labs(title = "Collaborative network: Pre 1980")
@@ -611,4 +611,4 @@ image_write(image = img_animated,
 </details>
 <br>
 
-So, _how have the Delta's research collaborations changed over time?_ In the two earliest time periods, research collaborators were densely connected, with state and federal agencies like USGS, USBR, and USFS, and the state agency, CDFW consistently at the center. In more recent years, the number of organizations involved in research has expanded to include more state and non-governmental actors, increasing in size and decreasing in density.  
+So, _how have the Delta's research collaborations changed over time?_ In the two earliest time periods, research collaborators were densely connected, with state and federal agencies like USGS, USBR, and USFS, and the state agency, CDFW consistently at the center. In more recent years, the number of organizations involved in research has expanded to include more state and non-governmental actors, increasing in size and decreasing in density.
