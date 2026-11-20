@@ -29,6 +29,7 @@ docs/*.md
 .Rproj.user
 /.quarto/
 **/*.quarto_ipynb
+_freeze/
 
 
 # Operating system files --------------------
