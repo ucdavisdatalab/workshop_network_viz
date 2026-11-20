@@ -217,7 +217,7 @@ ggplot(g1, aes(x = x, y = y, xend = xend, yend = yend)) +
 
 ### `visNetwork`
 
-`visNetork` doesn't take network objects themselves, but instead requires some specific naming conventions for edges and nodes as its main inputs.
+`visNetwork` doesn't take network objects themselves, but instead requires some specific naming conventions for edges and nodes as its main inputs.
 
 ```{r}
 #install.packages('visNetwork')

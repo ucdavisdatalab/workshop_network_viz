@@ -458,7 +458,7 @@ Now we have a slice of the network for each time period. Note that because we di
 net1_t2
 ```
 
-With these induced networks, an important thing to notice is that the attributes assigned in the complete network remain. This is is less important for exogenous, fixed attributes like name, but is important for endogenous/structural attributes like degree. For example, we can check the degree of SFEI in two different networks against the whole network and see that the degree attribute has carried over, but that calculation is no longer correct in the induced networks.
+With these induced networks, an important thing to notice is that the attributes assigned in the complete network remain. This is less important for exogenous, fixed attributes like name, but is important for endogenous/structural attributes like degree. For example, we can check the degree of SFEI in two different networks against the whole network and see that the degree attribute has carried over, but that calculation is no longer correct in the induced networks.
 ```{r}
 (net1 %v% 'degree')[(net1 %v% 'name' == "SFEI")]
 (net1_t1 %v% 'degree')[(net1_t1 %v% 'name' == "SFEI")]
@@ -473,7 +473,7 @@ net1_t3 %v% 'degree' <- degree(net1_t3)
 net1_t4 %v% 'degree' <- degree(net1_t4)
 ```
 
-Just as the degree attribute needed changed, we also need to change the the label attribute, which was assigned based on degree. We can write a function to do that to avoid repetition across each time period.
+Just as the degree attribute needed changed, we also need to change the label attribute, which was assigned based on degree. We can write a function to do that to avoid repetition across each time period.
 
 ```{r}
 label_top_degree <- function(netname, n){

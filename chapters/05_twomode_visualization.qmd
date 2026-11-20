@@ -204,7 +204,7 @@ degree_norm_bip <- bipartite::ND(as.matrix(net2), normalised = T)
 The output has two measures of degree, one for rows (in this case called 'lower' because the package was designed to think about lower and higher trophic levels) and one for columns ('higher'). Check that this matches up, and take a look at the summary of the degree distribution.
 
 ```{.r}
-# 'lower' is for for the rows, so in our case, organizations
+# 'lower' is for the rows, so in our case, organizations
 length(degree_norm_bip$lower) == length(unique(edges_2mode$org_id))
 ```
 
@@ -213,7 +213,7 @@ summary(degree_norm_bip$lower)
 ```
 
 ```{.r}
-# 'higher' is for for the columns, so in our case, projects
+# 'higher' is for the columns, so in our case, projects
 length(degree_norm_bip$higher) == length(unique(edges_2mode$project_id))
 ```
 
