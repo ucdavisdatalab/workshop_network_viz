@@ -69,7 +69,7 @@ Often researchers are curious about whether or not there is some pattern within 
 
 Broadly, community detection is an approach that employs a wide range of distance/clustering algorithms to identify to find connected communities within a network based on features like density/modularity. While we've moved away from `igraph`, I do want to point out that it has a number of community detection algorithms. You can read more about community detection algorithms [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6103523/). 
 
-```{r, eval = F}
+```{.r}
 ?igraph::cluster_walktrap() 
 ?igraph::cluster_label_prop()
 ?igraph::cluster_fast_greedy()
@@ -77,7 +77,7 @@ Broadly, community detection is an approach that employs a wide range of distanc
 
 In the `sna` package there is the equivalence cluster (`equiv.cluster`) function, which identifies distances based on structural equivalence. The resource above, Hoffman et al. 2018, define it as follows: 'Structural equivalence is an important concept from the blockmodeling literature. It is defined where two nodes play the exact same role in a network in terms of their edges, and would be considered interchangeable.'  
 
-```{r, eval = F}
+```{.r}
 ?sna::equiv.clust()
 ```
 

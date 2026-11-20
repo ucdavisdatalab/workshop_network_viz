@@ -51,7 +51,7 @@ nodes_2mode <- read.csv('https://raw.githubusercontent.com/ucdavisdatalab/worksh
 
 First, let's discuss `igraph`, where two-mode networks are a bit harder to create. Generally this package has very little two-mode functionality. There is a function for creating bipartite igraphs, `make_bipartite_graph()`, but it requires different inputs than the standard edge list or matrix, and node lists. Instead, this function requires a vector of vertex types, meaning a Boolean of modes (0-1), and a vector of the edges in the graph. 
 
-```{r, eval= F}
+```{.r}
 ?igraph::make_bipartite_graph()
 ```
 
@@ -190,45 +190,45 @@ One way to adjust and compare degree between modes is to calculate normalized de
 net2 %v% 'degree_norm' <- sna::degree(net2, rescale = T)
 ```
 
-```{r}
+```{.r}
 #install.packages('bipartite')
 library(bipartite)
 ?bipartite::ND
 ```
 
 This function, designed to think of bipartite (two-mode) data as species on different trophic levels, takes a matrix and uses that to calculate normalized degree for each mode.
-```{r}
+```{.r}
 degree_norm_bip <- bipartite::ND(as.matrix(net2), normalised = T)
 ```
 
 The output has two measures of degree, one for rows (in this case called 'lower' because the package was designed to think about lower and higher trophic levels) and one for columns ('higher'). Check that this matches up, and take a look at the summary of the degree distribution. 
 
-```{r}
+```{.r}
 # 'lower' is for for the rows, so in our case, organizations
 length(degree_norm_bip$lower) == length(unique(edges_2mode$org_id))
 ```
 
-```{r}
+```{.r}
 summary(degree_norm_bip$lower)
 ```
 
-```{r}
+```{.r}
 # 'higher' is for for the columns, so in our case, projects
 length(degree_norm_bip$higher) == length(unique(edges_2mode$project_id))
 ```
 
-```{r}
+```{.r}
 summary(degree_norm_bip$higher)
 ```
 What we can see from the summaries is that even though organizations have a higher maximum degree, these calculations are normalized and have the same mean value. 
 
 Now, we want to assign this bipartite degree in accordance with that order. BUT, note that this function orders degree based on numeric order of id, so we want to make sure this matches with the order of nodes in our network.  
-```{r}
+```{.r}
 nd_output <- c(degree_norm_bip$lower, degree_norm_bip$higher)
 table(net2 %v% 'vertex.names' == as.numeric(names(nd_output)))
 ```
 
-```{r, echo = F, eval = F}
+```{.r, echo = F, eval = F}
 # if it didn't match, could do this
 nd_output_df <- data.frame('degreeN' = nd_output,
                            'id' = names(nd_output))
@@ -238,7 +238,7 @@ nd_output_sorted <- nd_output_df[match((net2 %v% 'vertex.names'),
 
 Looks good, so now let's assign this new degree measure to our network. 
 
-```{r}
+```{.r}
 net2 %v% 'degree_norm_bip' <- nd_output
 ```
 ---> 
@@ -458,7 +458,7 @@ _How do organizations' activity differ across projects with different scientific
 ## Leaders versus contributors?  
 ### Facet edges
 
-```{r, eval = F}
+```{.r, eval = F}
 ggraph(net2, layout = 'fr') +
          geom_edge_link(color = "gray80") +
          geom_node_point(aes(size = degree), color = clrs[4],
@@ -469,7 +469,7 @@ ggraph(net2, layout = 'fr') +
   facet_edges(~before_1980)
 ```
 ### Induce subgraphs by edge  
-```{r}
+```{.r}
 # Induce subgraphs based on those edges
 net2_l <- network::get.inducedSubgraph(net2, 
                                        eid = which(net2 %e% 'leadership' == T))
@@ -477,7 +477,7 @@ net2_c <- network::get.inducedSubgraph(net2,
                                        eid = which(net2 %e% 'contribution' == T))
 ```
 
-```{r}
+```{.r}
 assign_bipartite_deg_labels <- function(netname, n){
   degree_norm_bip <- bipartite::ND(as.matrix(netname))
   nd_output <- c(degree_norm_bip$higher, degree_norm_bip$lower)
@@ -504,7 +504,7 @@ assign_bipartite_deg_labels <- function(netname, n){
 ```
 
 Now we have subgraphs
-```{r}
+```{.r}
 net2_l
 ```
 --->
