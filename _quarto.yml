@@ -22,9 +22,6 @@ book:
     - "chapters/04_onemode_visualization.qmd"
     - "chapters/05_twomode_visualization.qmd"
     - "chapters/06_resources.qmd"
-  appendices:
-    - "chapters/references.qmd"
-    - "chapters/assessment.qmd"
 
   # Formatting (be careful about changing these):
   date: now
